@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Élite Perfumes - Colección Exclusiva</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: #141414;
+            --bg-card-hover: #1c1c1c;
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --gold-gradient: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+            --text-main: #f5f5f5;
+            --text-muted: #a0a0a0;
+            --border-gold: rgba(212, 175, 55, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, .brand-logo {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+        }
+
+        .gold-text {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Header / Nav */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-gold);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--gold);
+        }
+
+        nav {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--gold);
+        }
+
+        /* Hero Banner */
+        .hero {
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(10,10,10,1)), url('https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+            padding: 0 1rem;
+            margin-top: 60px;
+            border-bottom: 1px solid var(--border-gold);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        /* Category Filter Tabs */
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding: 2rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--border-gold);
+            color: var(--text-main);
+            padding: 0.75rem 1.75rem;
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--gold-gradient);
+            color: #000;
+            font-weight: 700;
+            border-color: transparent;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Product Grid */
+        .catalog-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem 5rem 1rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2.5rem;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background: var(--gold);
+            margin: 0.8rem auto 0 auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gold-gradient);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            background: var(--bg-card-hover);
+            border-color: var(--border-gold);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        .brand-tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--gold);
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .product-ml {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-order {
+            display: inline-block;
+            width: 100%;
+            padding: 0.8rem;
+            text-align: center;
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-gold);
+            text-decoration: none;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-order:hover {
+            background: var(--gold-gradient);
+            color: #000;
+            border-color: transparent;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: #0f0f0f;
+            border-top: 1px solid var(--border-gold);
+            padding: 5rem 1rem;
+            text-align: center;
+        }
+
+        .contact-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            padding: 3rem 2rem;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+
+        .contact-card h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .whatsapp-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .whatsapp-input-group input {
+            padding: 0.9rem 1rem;
+            background: #0a0a0a;
+            border: 1px solid var(--border-gold);
+            color: var(--text-main);
+            font-size: 1rem;
+            text-align: center;
+            outline: none;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .whatsapp-input-group input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-whatsapp {
+            background: var(--gold-gradient);
+            color: #000;
+            font-weight: 700;
+            padding: 1rem;
+            border: none;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: block;
+        }
+
+        .btn-whatsapp:hover {
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+            transform: scale(1.02);
+        }
+
+        /* Footer */
+        footer {
+            background: #050505;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 2rem 1rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .filter-container {
+                gap: 0.5rem;
+            }
+            .filter-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="brand-logo gold-text">Élite Perfumes</a>
+        <nav>
+            <a href="#catalogo">Catálogo</a>
+            <a href="#contacto">Contacto WhatsApp</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1 class="gold-text">Catálogo Exclusivo de Fragancias</h1>
+        <p>Descubre nuestra selección premium de marcas de lujo con los mejores precios del mercado.</p>
+    </section>
+
+    <!-- Filters Section -->
+    <div class="filter-container" id="catalogo">
+        <button class="filter-btn active" onclick="filterBrand('all', this)">Todas las Marcas</button>
+        <button class="filter-btn" onclick="filterBrand('Jean Paul Gaultier', this)">Jean Paul Gaultier</button>
+        <button class="filter-btn" onclick="filterBrand('Carolina Herrera', this)">Carolina Herrera</button>
+        <button class="filter-btn" onclick="filterBrand('Paco Rabanne', this)">Paco Rabanne</button>
+        <button class="filter-btn" onclick="filterBrand('Giorgio Armani', this)">Giorgio Armani</button>
+    </div>
+
+    <!-- Product Grid -->
+    <section class="catalog-container">
+        <h2 class="section-title gold-text" id="section-heading">Todos los Perfumes</h2>
+        <div class="grid" id="product-grid">
+            <!-- Products rendered dynamically via JS -->
+        </div>
+    </section>
+
+    <!-- WhatsApp Contact Section -->
+    <section class="contact-section" id="contacto">
+        <div class="contact-card">
+            <h2 class="gold-text">Atención Personalizada</h2>
+            <p>Configura tu número de WhatsApp para que tus clientes puedan enviarte pedidos directamente.</p>
+            <div class="whatsapp-input-group">
+                <input type="text" id="whatsapp-num" placeholder="Ej: 5215512345678" value="5215500000000">
+                <button class="btn-whatsapp" onclick="saveWhatsApp()">Guardar WhatsApp</button>
+            </div>
+            <p id="saved-msg" style="margin-top: 1rem; font-size: 0.85rem; color: var(--gold); display: none;">¡Número guardado correctamente!</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Élite Perfumes. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        const products = [{"brand": "Jean Paul Gaultier", "name": "JPG Elixir", "ml": "125 ml", "price": 2199}, {"brand": "Jean Paul Gaultier", "name": "Le Beau", "ml": "125 ml", "price": 1899}, {"brand": "Jean Paul Gaultier", "name": "Ultra Male", "ml": "125 ml", "price": 2599}, {"brand": "Jean Paul Gaultier", "name": "Le Male", "ml": "125 ml", "price": 1699}, {"brand": "Jean Paul Gaultier", "name": "Scandal Le Parfum", "ml": "100 ml", "price": 1799}, {"brand": "Jean Paul Gaultier", "name": "Scandal Absolu", "ml": "100 ml", "price": 1999}, {"brand": "Jean Paul Gaultier", "name": "Scandal Pour Homme", "ml": "100 ml", "price": 1799}, {"brand": "Carolina Herrera", "name": "Bad Boy EDT", "ml": "100 ml", "price": 1699}, {"brand": "Carolina Herrera", "name": "Bad Boy Cobalt EDP", "ml": "100 ml", "price": 1899}, {"brand": "Carolina Herrera", "name": "Bad Boy Cobalt Elixir", "ml": "100 ml", "price": 1799}, {"brand": "Carolina Herrera", "name": "Bad Boy Elixir EDP", "ml": "100 ml", "price": 1999}, {"brand": "Carolina Herrera", "name": "Bad Boy Extreme EDP", "ml": "150 ml", "price": 2399}, {"brand": "Carolina Herrera", "name": "212 VIP Men EDT", "ml": "100 ml", "price": 1699}, {"brand": "Carolina Herrera", "name": "212 VIP EDT", "ml": "200 ml", "price": 2299}, {"brand": "Carolina Herrera", "name": "212 VIP Black Elixir EDP", "ml": "100 ml", "price": 2079}, {"brand": "Carolina Herrera", "name": "212 VIP Black Men EDP", "ml": "200 ml", "price": 2399}, {"brand": "Paco Rabanne", "name": "One Million Elixir Intense EDP", "ml": "100 ml", "price": 1799}, {"brand": "Paco Rabanne", "name": "One Million EDP", "ml": "100 ml", "price": 1899}, {"brand": "Paco Rabanne", "name": "One Million EDT", "ml": "100 ml", "price": 1299}, {"brand": "Paco Rabanne", "name": "One Million Gold Elixir EDP", "ml": "100 ml", "price": 2059}, {"brand": "Paco Rabanne", "name": "One Million Gold EDP Intense", "ml": "100 ml", "price": 1799}, {"brand": "Paco Rabanne", "name": "One Million Royal EDP", "ml": "100 ml", "price": 1869}, {"brand": "Paco Rabanne", "name": "Invictus EDT", "ml": "100 ml", "price": 1269}, {"brand": "Paco Rabanne", "name": "Invictus Parfum EDP", "ml": "100 ml", "price": 1900}, {"brand": "Paco Rabanne", "name": "Invictus Victory Elixir EDP", "ml": "100 ml", "price": 1649}, {"brand": "Paco Rabanne", "name": "Invictus Victory Absolu EDP", "ml": "100 ml", "price": 2249}, {"brand": "Paco Rabanne", "name": "Phantom EDT", "ml": "100 ml", "price": 1499}, {"brand": "Paco Rabanne", "name": "Phantom Parfum EDP", "ml": "150 ml", "price": 1849}, {"brand": "Paco Rabanne", "name": "Phantom Intense EDP", "ml": "100 ml", "price": 1659}, {"brand": "Giorgio Armani", "name": "Acqua Di Gio EDT", "ml": "100 ml", "price": 1549}, {"brand": "Giorgio Armani", "name": "Acqua Di Gio Profondo Parfum", "ml": "100 ml", "price": 2589}];
+
+        let currentWhatsApp = "5215500000000";
+
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' 
+                ? products 
+                : products.filter(p => p.brand.toLowerCase() === filter.toLowerCase());
+
+            filtered.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div>
+                        <div class="brand-tag">${p.brand}</div>
+                        <div class="product-title">${p.name}</div>
+                        <div class="product-ml">${p.ml}</div>
+                    </div>
+                    <div>
+                        <div class="product-price">$${p.price.toLocaleString('es-MX')} MXN</div>
+                        <a href="#" onclick="orderProduct('${p.name}', '${p.brand}', ${p.price})" class="btn-order">Pedir por WhatsApp</a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterBrand(brand, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const heading = document.getElementById('section-heading');
+            heading.innerText = brand === 'all' ? 'Todos los Perfumes' : brand;
+
+            renderProducts(brand);
+        }
+
+        function saveWhatsApp() {
+            const num = document.getElementById('whatsapp-num').value.trim();
+            if(num) {
+                currentWhatsApp = num.replace(/[^0-9]/g, '');
+                const msg = document.getElementById('saved-msg');
+                msg.style.display = 'block';
+                setTimeout(() => msg.style.display = 'none', 3000);
+            }
+        }
+
+        function orderProduct(name, brand, price) {
+            const text = encodeURIComponent(`Hola, me interesa comprar el perfume: *${name}* de *${brand}* por $${price} MXN.`);
+            window.open(`https://wa.me/${currentWhatsApp}?text=${text}`, '_blank');
+        }
+
+        // Initial Render
+        renderProducts('all');
+    </script>
+</body>
+</html>
